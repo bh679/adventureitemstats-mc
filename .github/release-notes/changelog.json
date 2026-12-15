@@ -66,9 +66,9 @@
       "highlights": [],
       "pr": 13,
       "date": "2026-12-15",
-      "released": false,
-      "released_in": null,
-      "released_at": null
+      "released": true,
+      "released_in": "v0.10.0",
+      "released_at": "2026-12-15T12:23:24Z"
     }
   ]
 }
