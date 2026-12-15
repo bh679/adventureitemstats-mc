@@ -56,6 +56,19 @@
       "released": true,
       "released_in": "v0.9.0",
       "released_at": "2026-11-24T06:28:53Z"
+    },
+    {
+      "id": "max-durability-roll",
+      "version": "0.10.0",
+      "type": "feat",
+      "title": "Max durability rolls for other mods",
+      "summary": "Adds a hook for mods that use Adventure Item Stats: they can give an item a random max durability, from its normal amount up to a limit they choose. Upgrading an item like that to netherite now keeps its extra durability. Playing with Adventure Item Stats on its own is unchanged.",
+      "highlights": [],
+      "pr": 13,
+      "date": "2026-12-15",
+      "released": false,
+      "released_in": null,
+      "released_at": null
     }
   ]
 }
