@@ -62,6 +62,18 @@ void onMyCustomLootRoll(ItemStack stack, RandomSource rng) {
 and is a no-op otherwise. Pass a seeded `RandomSource` if you need
 deterministic rolls per position/seed.
 
+### Max durability
+
+Max durability stays vanilla unless another mod asks for it:
+
+```java
+// Uniform between the item's vanilla max and 2x that. Never below vanilla.
+StatsModifier.applyMaxDurability(stack, rng, 2.0);
+```
+
+A smithing upgrade keeps the roll's quality: a diamond sword at 1.5x its vanilla max
+becomes a netherite sword at 1.5x its own.
+
 ## Roadmap
 
 - **v0.1:** Scaffold — loot mixin wired up, `StatsModifier.applyStats` is a no-op.

@@ -1,5 +1,6 @@
 package games.brennan.adventureitemstats.api;
 
+import games.brennan.adventureitemstats.internal.DurabilityRoller;
 import games.brennan.adventureitemstats.internal.RangedDamage;
 import games.brennan.adventureitemstats.internal.StatsRoller;
 import net.minecraft.core.Holder;
@@ -162,6 +163,27 @@ public final class StatsModifier {
 
         stack.set(DataComponents.ATTRIBUTE_MODIFIERS,
             new ItemAttributeModifiers(rebuilt, current.showInTooltip()));
+    }
+
+    /**
+     * Rolls {@code stack}'s max durability, uniform between its item's vanilla max and
+     * {@code maxFactor} times that, inclusive: never below vanilla. Wear keeps its
+     * percentage, so a half-worn item stays half-worn.
+     *
+     * <p>Separate from {@code applyStats}, and not part of AIS's own loot hook: the caller
+     * decides how far durability may go (e.g. from a difficulty / progression scalar).
+     * A no-op when {@code maxFactor} is 1 or below, on items without durability, and on a
+     * stack whose max already differs from its item's, so repeat calls can't compound.</p>
+     */
+    public static void applyMaxDurability(ItemStack stack, RandomSource rng, double maxFactor) {
+        if (stack.isEmpty() || !stack.isDamageableItem()) return;
+        int vanilla = stack.getItem().components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
+        if (vanilla <= 0 || stack.getMaxDamage() != vanilla) return;
+        int rolled = DurabilityRoller.roll(rng, vanilla, maxFactor);
+        if (rolled == vanilla) return;
+        int damage = stack.getDamageValue();
+        stack.set(DataComponents.MAX_DAMAGE, rolled);
+        if (damage > 0) stack.setDamageValue(DurabilityRoller.rescaleDamage(damage, vanilla, rolled));
     }
 
     /** The Ranged Damage attribute, or empty before registration. */
