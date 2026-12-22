@@ -71,8 +71,11 @@ Max durability stays vanilla unless another mod asks for it:
 StatsModifier.applyMaxDurability(stack, rng, 2.0);
 ```
 
-A smithing upgrade keeps the roll's quality: a diamond sword at 1.5x its vanilla max
-becomes a netherite sword at 1.5x its own.
+A smithing upgrade keeps the roll's quality. Max durability keeps its multiple: a diamond
+sword at 1.5x its vanilla max becomes a netherite sword at 1.5x its own. Stats start from the
+netherite item's own and keep the roll's gap: a diamond sword rolled 2 attack damage above
+plain diamond becomes a netherite sword 2 above plain netherite, and netherite armor gets its
+knockback resistance.
 
 ## Roadmap
 
