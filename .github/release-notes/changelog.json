@@ -69,6 +69,19 @@
       "released": true,
       "released_in": "v0.10.0",
       "released_at": "2026-12-15T12:23:24Z"
+    },
+    {
+      "id": "smithing-keeps-stat-roll",
+      "version": "0.11.0",
+      "type": "fix",
+      "title": "Netherite upgrades add netherite's stats",
+      "summary": "Upgrading a diamond item with random stats to netherite now gives it netherite's extra damage, toughness and knockback resistance, keeping how good its roll was.",
+      "highlights": [],
+      "pr": 14,
+      "date": "2026-12-22",
+      "released": false,
+      "released_in": null,
+      "released_at": null
     }
   ]
 }
